@@ -1,6 +1,5 @@
 from fastapi import FastAPI, Request
 from fastapi.exceptions import RequestValidationError
-from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
 
 from . import pricing
@@ -21,15 +20,6 @@ from .schemas import (
 )
 
 app = FastAPI(title="Instant quote API")
-
-# the Angular dev server runs on another port
-app.add_middleware(
-    CORSMiddleware,
-    allow_origins=["http://localhost:4200"],
-    allow_methods=["GET", "POST"],
-    allow_headers=["Content-Type"],
-)
-
 
 def _fmt(amount) -> str:
     return f"{amount:.2f}"
