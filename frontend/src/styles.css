@@ -1,0 +1,11 @@
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  padding: 1.25rem;
+  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  background: #f4f6fa;
+  color: #1c2430;
+}
+app-root { display: block; max-width: 1000px; margin: 0 auto; }
+.top h1 { margin: 0 0 0.25rem; }
+.top p { margin: 0 0 1.25rem; color: #4a5568; }
