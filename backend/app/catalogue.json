@@ -1,0 +1,24 @@
+{
+  "currency": "USD",
+  "materials": [
+    { "code": "aluminium-6061", "name": "Aluminium 6061", "costPerCm3": "0.12" },
+    { "code": "stainless-304", "name": "Stainless Steel 304", "costPerCm3": "0.30" },
+    { "code": "brass-c360", "name": "Brass C360", "costPerCm3": "0.25" },
+    { "code": "pom", "name": "POM (Delrin)", "costPerCm3": "0.06" }
+  ],
+  "machining": {
+    "setupFee": "50.00",
+    "machiningCost": "8.00",
+    "maxSizeMm": { "length": 400, "width": 400, "height": 150 }
+  },
+  "quantityDiscounts": [
+    { "minQuantity": 1, "discountPercent": 0 },
+    { "minQuantity": 10, "discountPercent": 10 },
+    { "minQuantity": 100, "discountPercent": 20 }
+  ],
+  "leadTimes": [
+    { "code": "economy", "name": "Economy", "multiplier": "0.9", "days": 10 },
+    { "code": "standard", "name": "Standard", "multiplier": "1.0", "days": 5 },
+    { "code": "expedited", "name": "Expedited", "multiplier": "1.5", "days": 2 }
+  ]
+}
