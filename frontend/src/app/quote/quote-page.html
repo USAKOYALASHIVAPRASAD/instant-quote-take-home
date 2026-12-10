@@ -1,0 +1,93 @@
+<div class="layout">
+  <form [formGroup]="form" class="panel" novalidate>
+    <h2>Your part</h2>
+
+    @if (catalogueError()) {
+      <p class="banner error" role="alert">
+        Couldn't load the material list.
+        <button type="button" (click)="loadCatalogue()">Try again</button>
+      </p>
+    }
+
+    <div class="field">
+      <label for="material">Material</label>
+      <select id="material" formControlName="material">
+        @for (m of catalogue()?.materials ?? []; track m.code) {
+          <option [value]="m.code">{{ m.name }}</option>
+        }
+      </select>
+      <p class="msg" role="alert">{{ messageFor('material') }}</p>
+    </div>
+
+    <fieldset>
+      <legend>Dimensions (mm)</legend>
+      <div class="dims" formGroupName="dimensionsMm">
+        @for (d of dims; track d) {
+          <div class="field">
+            <label [for]="d">{{ d | titlecase }}</label>
+            <input
+              [id]="d"
+              type="number"
+              inputmode="decimal"
+              step="any"
+              [formControlName]="d"
+              [attr.aria-invalid]="showError('dimensionsMm.' + d)"
+            />
+            <p class="msg" role="alert">{{ messageFor('dimensionsMm.' + d) }}</p>
+          </div>
+        }
+      </div>
+      @if (catalogue(); as c) {
+        <p class="hint">Largest part we can make: {{ c.maxSizeMm.length }} x {{ c.maxSizeMm.width }} x {{ c.maxSizeMm.height }} mm</p>
+      }
+    </fieldset>
+
+    <div class="field">
+      <label for="quantity">Quantity</label>
+      <input id="quantity" type="number" inputmode="numeric" step="1" formControlName="quantity" [attr.aria-invalid]="showError('quantity')" />
+      <p class="msg" role="alert">{{ messageFor('quantity') }}</p>
+    </div>
+  </form>
+
+  <section class="panel results" [attr.aria-busy]="loading()">
+    <h2>Price</h2>
+
+    @if (requestError(); as err) {
+      <p class="banner error" role="alert">
+        {{ err }}
+        <button type="button" (click)="retry()">Try again</button>
+      </p>
+    }
+
+    @if (quote(); as q) {
+      <div [class.stale]="loading()">
+        @if (nudge(); as n) {
+          <p class="nudge">
+            Order {{ n.quantity }} and pay {{ n.unitPrice }} per part (save {{ n.savingPercent }}%)
+            <button type="button" (click)="applyNudge(n.quantity)">Use {{ n.quantity }}</button>
+          </p>
+        }
+
+        <app-lead-time-options
+          [options]="q.options"
+          [selected]="selectedLeadTime()"
+          [currency]="q.currency"
+          (pick)="selectLeadTime($event)"
+        />
+
+        @if (selectedOption(); as sel) {
+          <div class="breakdown">
+            <app-breakdown [option]="sel" [quantity]="q.quantity" [currency]="q.currency" />
+          </div>
+        }
+      </div>
+      @if (loading()) {
+        <p class="status">Updating price…</p>
+      }
+    } @else if (loading()) {
+      <p class="status">Getting your price…</p>
+    } @else if (!requestError()) {
+      <p class="status">Fill in the material, size and quantity to see prices.</p>
+    }
+  </section>
+</div>
